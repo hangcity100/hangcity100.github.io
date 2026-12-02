@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>謝瑀潔 2026年10月班表</title>
+    <title>謝瑀潔 2026年12月班表</title>
     <style>
         * {
             box-sizing: border-box;
@@ -183,7 +183,7 @@
 <body>
 <div class="container">
     <h1>📋 謝瑀潔</h1>
-    <div class="subhead"><span>2026年10月 · 班表</span></div>
+    <div class="subhead"><span>2026年12月 · 班表</span></div>
 
     <!-- 星期標頭 -->
     <div class="weekdays">
@@ -199,13 +199,13 @@
     <div class="footer-legend">
         <span class="legend-item"><span class="legend-color" style="background:#b3d9ff;"></span> N51 </span>
         <span class="legend-item"><span class="legend-color" style="background:#b6f0c6;"></span> N20</span>
-        <span class="legend-item"><span class="legend-color" style="background:#ffd6a8;"></span> N21</span>
+        <span class="legend-item"><span class="legend-color" style="background:#ffd6a8;"></span> N11</span>
         <span class="legend-item"><span class="legend-color" style="background:#ffe68f;"></span> N07</span>
         <span class="legend-item"><span class="legend-color" style="background:#fca5a5;"></span> N04</span>
         <span class="legend-item"><span class="legend-color" style="background:#f0042f;"></span> 國訂假</span>
         <span class="legend-item"><span class="legend-color" style="background:#ed0505;"></span> 例假/休假</span>
     </div>
-    <div class="note">* 國訂假 2 天 · 例假/休假 10 天</div>
+    <div class="note">* 國訂假 1 天 · 例假/休假 8 天</div>
 </div>
 
 <script>
@@ -213,16 +213,16 @@
         // ----- 2026年9月資料 (日期 -> 班別) -----
         // 索引: 日期 (1~30)
         const shiftMap = {
-            1: '國訂假', 2: '8-17',     3: 'N11',   4: '例假', 5: 'N51', 6: 'N51',
-            7: '休假',   8: '例假',     9: 'N51',   10: 'N11', 11: '休假', 12: 'N11', 13: 'N51',
-            14: 'N51',  15: '國訂假',   16: '例假', 17: '休假', 18: 'N11', 19: 'N51', 20: 'N51',
-            21: '例假', 22: '休假',     23: 'N11',  24: 'N20', 25: 'N51', 26: '例假', 27: 'N11',
-            28: 'N11',  29: '日07S',    30: '休假', 31: 'N23'
+            1: 'N51', 2: 'N51',     3: 'N51',   4: '休假', 5: 'N51', 6: 'N11',
+            7: 'N11',   8: '休假',     9: 'N51',   10: 'N51', 11: '休假', 12: 'N11', 13: 'N11',
+            14: 'N11',  15: '休假',   16: '休假', 17: 'N11', 18: 'N11', 19: 'N11', 20: '休假',
+            21: 'N11', 22: 'N11',     23: 'N11',  24: '休假', 25: 'N51', 26: 'N51', 27: 'N51',
+            28: 'N51',  29: '休假S',    30: '休假', 31: 'N51'
         };
 
         // 2026年10月1日為星期四 (JS getDay() 0=星期日, 1=星期一 ...)
         // 10/1 (四) => getDay() = 4
-        const firstDayOfMonth = 4; // 星期四
+        const firstDayOfMonth = 2; // 星期四
 
         const totalDays = 31; // 2026年10月有31天
 
