@@ -3,22 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>謝瑀潔 2026年12月班表</title>
+    <title>謝瑀潔 班表</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             background: #f5f7fa;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
             min-height: 100vh;
             font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
             padding: 8px;
-            margin: 0;
         }
         .container {
             max-width: 480px;
@@ -27,16 +22,29 @@
             border-radius: 32px;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
             padding: 18px 14px 24px;
-            transition: all 0.2s;
+            position: relative;
         }
-        h1 {
-            font-size: 1.6rem;
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+        h1 { font-size: 1.6rem; font-weight: 600; letter-spacing: 1px; color: #1e293b; margin: 0; }
+        .edit-btn {
+            background: #eef2ff;
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 0.85rem;
             font-weight: 600;
-            text-align: center;
-            margin: 0 0 4px 0;
-            letter-spacing: 1px;
-            color: #1e293b;
+            color: #1e4a7a;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
+        .edit-btn:hover { background: #dbeafe; border-color: #6ea8fe; }
         .subhead {
             text-align: center;
             font-size: 0.95rem;
@@ -52,7 +60,6 @@
             font-weight: 500;
             color: #1e4a7a;
         }
-        /* 月曆標頭 */
         .weekdays {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
@@ -65,7 +72,6 @@
             padding: 8px 0;
             margin-bottom: 8px;
         }
-        /* 網格月曆 */
         .calendar-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
@@ -81,18 +87,14 @@
             flex-direction: column;
             justify-content: flex-start;
             align-items: center;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-            transition: 0.05s ease;
             border: 1px solid #eef2f6;
         }
         .day-number {
             font-size: 0.85rem;
             font-weight: 600;
             color: #0f172a;
-            background: transparent;
             width: 100%;
             padding: 2px 0 1px;
-            border-radius: 30px;
             margin-bottom: 2px;
         }
         .day-shift {
@@ -111,25 +113,6 @@
             background: #e9edf2;
             border: 1px solid transparent;
             margin-top: 1px;
-        }
-        /* 班別顏色 (對照表) */
-        .shift-N51 { background: #f4f4f5eb; border-color: #6ea8fe; color: hsl(180, 2%, 10%); }       /* 藍 */
-        .shift-N51月會 { background: #b3d9ff; border-color: #6ea8fe; color: #003d66; }  
-        .shift-N20 { background: #b6f0c6; border-color: #5fcf86; color: #0a3d1f; }        /* 綠 */
-        .shift-N21外 { background: #ffd6a8; border-color: #fea34a; color: #753b00; }      /* 橘 */
-        .shift-N07 { background: #ffe68f; border-color: #facc15; color: #6b4d00; }        /* 黃 */
-        .shift-N04日盤 { background: #fca5a5; border-color: #ef4444; color: #5f0f0f; }    /* 紅 */
-        .shift-包裹課 { background: #d8b4fe; border-color: #a855f7; color: #3b1f5e; }     /* 紫 */
-        .shift-例假 { background: #b80dad5b; border-color: #ef0909; color: hsl(0, 95%, 48%); }       /* 灰白 */
-        .shift-國訂假 { background: #cb2626; border-color: #ef0909; color: hsl(203, 67%, 98%); }
-        .shift-空白 { background: #f1f4f9; border-color: #dce1e9; color: #6b7a8f; }
-        /* 特殊標記 */
-        .month-tag {
-            background: #dbeafe;
-            border-radius: 40px;
-            padding: 0 10px;
-            font-size: 0.7rem;
-            font-weight: 500;
         }
         .footer-legend {
             margin-top: 24px;
@@ -162,9 +145,178 @@
             text-align: center;
             font-size: 0.7rem;
             color: #64748b;
-            letter-spacing: 0.3px;
         }
-        /* 手機滿版輔助 */
+        /* 編輯面板 */
+        .edit-panel {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 16px;
+            margin-top: 16px;
+            border: 2px dashed #94a3b8;
+            display: none;
+        }
+        .edit-panel.visible { display: block; }
+        .edit-panel h3 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: #1e293b;
+            text-align: center;
+        }
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1e4a7a;
+            margin: 14px 0 8px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+            justify-content: center;
+        }
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 120px;
+            min-width: 90px;
+        }
+        .form-field label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 2px;
+        }
+        .form-field input, .form-field select {
+            padding: 8px 10px;
+            border-radius: 30px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.85rem;
+            background: white;
+            outline: none;
+            width: 100%;
+        }
+        .form-field input:focus, .form-field select:focus {
+            border-color: #6ea8fe;
+            box-shadow: 0 0 0 3px rgba(110, 168, 254, 0.2);
+        }
+        .edit-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: #1e4a7a;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: #143a5e; }
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .btn-secondary:hover { background: #cbd5e1; }
+        .btn-small {
+            padding: 6px 14px;
+            font-size: 0.75rem;
+        }
+        .shift-list {
+            margin-top: 8px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 8px;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+        .shift-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 10px;
+            background: white;
+            border-radius: 30px;
+            margin-bottom: 4px;
+            font-size: 0.8rem;
+            border: 1px solid #eef2f6;
+        }
+        .shift-list-item .info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .shift-list-item .color-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 30px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        .shift-list-item .delete-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0 6px;
+            font-weight: 700;
+        }
+        .no-records {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            padding: 8px;
+        }
+        /* 班別代號編輯清單 */
+        .type-list {
+            margin-top: 8px;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+        .type-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            background: white;
+            border-radius: 30px;
+            margin-bottom: 4px;
+            font-size: 0.8rem;
+            border: 1px solid #eef2f6;
+        }
+        .type-item .type-name {
+            flex: 1;
+            font-weight: 600;
+        }
+        .type-item .type-color-input {
+            width: 36px;
+            height: 28px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 2px;
+            background: white;
+            cursor: pointer;
+        }
+        .type-item .type-delete {
+            background: none;
+            border: none;
+            color: #ef4444;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 700;
+        }
         @media (max-width: 420px) {
             .container { padding: 10px 6px 16px; }
             .day-cell { min-height: 60px; padding: 4px 1px; }
@@ -173,6 +325,8 @@
             .weekdays { font-size: 0.7rem; padding: 6px 0; }
             .footer-legend { gap: 4px 10px; padding: 12px 6px; }
             .legend-item { font-size: 0.6rem; }
+            h1 { font-size: 1.3rem; }
+            .edit-btn { padding: 6px 12px; font-size: 0.75rem; }
         }
         @media (max-width: 360px) {
             .day-cell { min-height: 52px; }
@@ -182,168 +336,528 @@
 </head>
 <body>
 <div class="container">
-    <h1>📋 謝瑀潔</h1>
-    <div class="subhead"><span>2026年12月 · 班表</span></div>
+    <div class="header-row">
+        <h1>📋 謝瑀潔</h1>
+        <button class="edit-btn" id="toggleEditBtn">✏️ 編輯</button>
+    </div>
+    <div class="subhead"><span id="monthLabel">2026年9月 · 班表</span></div>
 
-    <!-- 星期標頭 -->
     <div class="weekdays">
         <div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div>
     </div>
 
-    <!-- 月曆本體 -->
-    <div class="calendar-grid" id="calendarGrid">
-        <!-- 由 JavaScript 動態產生，確保日期與星期完全對齊 -->
-    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
 
-    <!-- 圖例 -->
-    <div class="footer-legend">
-        <span class="legend-item"><span class="legend-color" style="background:#b3d9ff;"></span> N51 </span>
-        <span class="legend-item"><span class="legend-color" style="background:#b6f0c6;"></span> N20</span>
-        <span class="legend-item"><span class="legend-color" style="background:#ffd6a8;"></span> N11</span>
-        <span class="legend-item"><span class="legend-color" style="background:#ffe68f;"></span> N07</span>
-        <span class="legend-item"><span class="legend-color" style="background:#fca5a5;"></span> N04</span>
-        <span class="legend-item"><span class="legend-color" style="background:#f0042f;"></span> 國訂假</span>
-        <span class="legend-item"><span class="legend-color" style="background:#ed0505;"></span> 例假/休假</span>
+    <div class="footer-legend" id="footerLegend"></div>
+    <div class="note">* 點擊「編輯」可輸入月份、日期、班別代號與顏色</div>
+
+    <!-- 編輯面板 -->
+    <div class="edit-panel" id="editPanel">
+        <h3>✏️ 編輯班表</h3>
+
+        <!-- 月份選擇 -->
+        <div class="form-row">
+            <div class="form-field" style="flex: 1 1 100%;">
+                <label>月份 (年/月)</label>
+                <input type="month" id="monthInput" value="2026-09">
+            </div>
+        </div>
+
+        <!-- 班別輸入 -->
+        <div class="form-row">
+            <div class="form-field">
+                <label>日期 (幾號)</label>
+                <input type="number" id="dayInput" min="1" max="31" value="1">
+            </div>
+            <div class="form-field">
+                <label>星期</label>
+                <select id="weekdayInput">
+                    <option value="一">一</option>
+                    <option value="二">二</option>
+                    <option value="三">三</option>
+                    <option value="四">四</option>
+                    <option value="五">五</option>
+                    <option value="六">六</option>
+                    <option value="日">日</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label>班別代號</label>
+                <input type="text" id="shiftInput" placeholder="例: N51" list="shiftOptions">
+                <datalist id="shiftOptions"></datalist>
+            </div>
+        </div>
+
+        <div class="edit-actions">
+            <button class="btn-primary" id="addShiftBtn">＋ 新增 / 更新</button>
+            <button class="btn-secondary" id="closeEditBtn">關閉編輯</button>
+        </div>
+
+        <!-- 已輸入的班表清單 -->
+        <div class="section-title">📅 此月份班表記錄</div>
+        <div class="shift-list" id="shiftList">
+            <div class="no-records">尚無記錄</div>
+        </div>
+
+        <!-- 班別代號與顏色管理 -->
+        <div class="section-title">🎨 班別代號與顏色管理</div>
+        <div class="form-row">
+            <div class="form-field" style="flex: 2 1 140px;">
+                <label>班別代號</label>
+                <input type="text" id="newTypeName" placeholder="例: N51">
+            </div>
+            <div class="form-field" style="flex: 0 1 80px;">
+                <label>顏色</label>
+                <input type="color" id="newTypeColor" value="#b3d9ff" style="padding: 2px; height: 38px;">
+            </div>
+            <div class="form-field" style="flex: 0 0 auto; justify-content: flex-end;">
+                <label>&nbsp;</label>
+                <button class="btn-primary btn-small" id="addTypeBtn">＋ 新增</button>
+            </div>
+        </div>
+        <div class="type-list" id="typeList"></div>
     </div>
-    <div class="note">* 國訂假 1 天 · 例假/休假 8 天</div>
 </div>
 
 <script>
     (function() {
-        // ----- 2026年9月資料 (日期 -> 班別) -----
-        // 索引: 日期 (1~30)
-        const shiftMap = {
-            1: 'N51', 2: 'N51',     3: 'N51',   4: '休假', 5: 'N51', 6: 'N11',
-            7: 'N11',   8: '休假',     9: 'N51',   10: 'N51', 11: '休假', 12: 'N11', 13: 'N11',
-            14: 'N11',  15: '休假',   16: '休假', 17: 'N11', 18: 'N11', 19: 'N11', 20: '休假',
-            21: 'N11', 22: 'N11',     23: 'N11',  24: '休假', 25: 'N51', 26: 'N51', 27: 'N51',
-            28: 'N51',  29: '休假',    30: '休假', 31: 'N51'
+        // ----- 預設班別顏色 (可編輯) -----
+        const DEFAULT_TYPES = {
+            'N51': '#b3d9ff',
+            'N51月會': '#b3d9ff',
+            'N20': '#b6f0c6',
+            'N21外': '#ffd6a8',
+            'N07': '#ffe68f',
+            'N04日盤': '#fca5a5',
+            '包裹課': '#d8b4fe',
+            '例假': '#e2e8f0',
+            '休假': '#e2e8f0'
         };
 
-        // 2026年10月1日為星期四 (JS getDay() 0=星期日, 1=星期一 ...)
-        // 10/1 (四) => getDay() = 4
-        const firstDayOfMonth = 1; // 星期四
+        // 預設班表資料 (2026-09)
+        const defaultShifts = {
+            '2026-09': {
+                1: 'N51', 2: 'N51', 3: 'N51', 4: '休假', 5: 'N21外', 6: 'N20',
+                7: 'N20', 8: '例假', 9: 'N20', 10: 'N07', 11: 'N04日盤', 12: 'N20', 13: '休假',
+                14: 'N51月會', 15: 'N51', 16: 'N51', 17: '休假', 18: '包裹課', 19: '休假', 20: 'N51',
+                21: 'N51', 22: '例假', 23: 'N51', 24: '休假', 25: '休假', 26: 'N51', 27: 'N51',
+                28: 'N51', 29: '休假', 30: 'N51'
+            }
+        };
 
-        const totalDays = 31; // 2026年10月有31天
+        let allShifts = {};
+        let shiftTypes = {};   // { 班別代號: 顏色hex }
+        let currentMonth = '2026-09';
 
-        const grid = document.getElementById('calendarGrid');
-        if (!grid) return;
+        // DOM
+        const calendarGrid = document.getElementById('calendarGrid');
+        const monthLabel = document.getElementById('monthLabel');
+        const footerLegend = document.getElementById('footerLegend');
+        const toggleEditBtn = document.getElementById('toggleEditBtn');
+        const editPanel = document.getElementById('editPanel');
+        const closeEditBtn = document.getElementById('closeEditBtn');
+        const addShiftBtn = document.getElementById('addShiftBtn');
+        const monthInput = document.getElementById('monthInput');
+        const dayInput = document.getElementById('dayInput');
+        const weekdayInput = document.getElementById('weekdayInput');
+        const shiftInput = document.getElementById('shiftInput');
+        const shiftList = document.getElementById('shiftList');
+        const shiftOptions = document.getElementById('shiftOptions');
+        const newTypeName = document.getElementById('newTypeName');
+        const newTypeColor = document.getElementById('newTypeColor');
+        const addTypeBtn = document.getElementById('addTypeBtn');
+        const typeList = document.getElementById('typeList');
 
-        // 清空 grid
-        grid.innerHTML = '';
-
-        // 填入空白格 (從星期一開始對齊)
-        // 因為 9/1 (二) 前面需要空 1 格 (星期一)
-        const leadingBlanks = 1; // 週一空1格，週二開始
-
-        for (let i = 0; i < leadingBlanks; i++) {
-            const emptyCell = document.createElement('div');
-            emptyCell.className = 'day-cell';
-            emptyCell.style.background = 'transparent';
-            emptyCell.style.boxShadow = 'none';
-            emptyCell.style.border = 'none';
-            emptyCell.style.minHeight = '50px';
-            grid.appendChild(emptyCell);
+        // ----- 工具 -----
+        function getDaysInMonth(year, month) {
+            return new Date(year, month, 0).getDate();
+        }
+        function getFirstDayOfMonth(year, month) {
+            return new Date(year, month - 1, 1).getDay();
         }
 
-        // 填入日期 1~30
-        for (let day = 1; day <= totalDays; day++) {
-            const cell = document.createElement('div');
-            cell.className = 'day-cell';
-
-            // 日期數字
-            const numberDiv = document.createElement('div');
-            numberDiv.className = 'day-number';
-            numberDiv.textContent = day;
-            cell.appendChild(numberDiv);
-
-            // 班別
-            const shiftText = shiftMap[day] || ' '; // 若無資料顯示空白
-            const shiftDiv = document.createElement('div');
-            shiftDiv.className = 'day-shift';
-
-            // 根據班別加上對應的 class (顏色)
-            let shiftKey = shiftText;
-            // 處理特殊名稱: N51月會 歸類 N51 顏色, 但保留文字
-            if (shiftText === 'N51月會') {
-                shiftKey = 'N51';
-            } else if (shiftText === 'N04日盤') {
-                shiftKey = 'N04日盤';
-            } else if (shiftText === '國訂假') {
-                shiftKey = '國訂假';
-            } else if (shiftText === '例假' || shiftText === '休假') {
-                shiftKey = '例假'; // 使用同一種顏色
-            } else {
-                shiftKey = shiftText; // N51, N20, N21外, N07
-            }
-
-            // 加入對應 shift- 前綴 class (若為空白則用 shift-空白)
-            let cssClass = '';
-            if (shiftText === ' ' || shiftText === '') {
-                cssClass = 'shift-空白';
-            } else {
-                // 對應 class 名稱: shift-N51, shift-N20, shift-N21外, shift-N07, shift-N04日盤, shift-包裹課, shift-例假
-                // 但 shiftKey 可能包含 'N51月會' 我們已轉為 N51
-                let baseKey = shiftKey;
-                // 處理例外: 若 shiftText 是 'N51月會' 但 shiftKey 為 'N51' 沒問題
-                // 但 'N04日盤' 保持原樣
-                if (shiftKey === 'N04日盤') baseKey = 'N04日盤';
-                else if (shiftKey === '國訂假') baseKey = '國訂假';
-                else if (shiftKey === '例假') baseKey = '例假';
-                else if (shiftKey === 'N51') baseKey = 'N51';
-                else if (shiftKey === 'N20') baseKey = 'N20';
-                else if (shiftKey === 'N21外') baseKey = 'N21外';
-                else if (shiftKey === 'N07') baseKey = 'N07';
-                // 若都不是，直接使用 shiftKey
-                cssClass = 'shift-' + baseKey;
-            }
-
-            // 如果 shiftText 是 '例假' 或 '休假' 統一用 shift-例假
-            if (shiftText === '例假' || shiftText === '休假') {
-                cssClass = 'shift-例假';
-            }
-
-            // 額外: 若 shiftText 包含 '月會' 我們保留文字，但顏色用 N51
-            if (shiftText === 'N51月會') {
-                cssClass = 'shift-N51'; 
-            }
-
-            // 如果班別為空白或未定義，用空白樣式
-            if (shiftText === ' ' || shiftText === '' || !shiftMap[day]) {
-                cssClass = 'shift-空白';
-            }
-
-            // 加上 class，若 cssClass 為空則給一個預設
-            if (cssClass) {
-                shiftDiv.classList.add(cssClass);
-            } else {
-                shiftDiv.classList.add('shift-空白');
-            }
-
-            // 顯示班別文字 (保留完整名稱)
-            let displayText = shiftText;
-            if (displayText === ' ') displayText = '';
-            shiftDiv.textContent = displayText;
-
-            cell.appendChild(shiftDiv);
-            grid.appendChild(cell);
+        // 取得班別顏色 (若無定義則用預設灰)
+        function getColorForShift(shiftText) {
+            if (!shiftText) return '#f1f4f9';
+            return shiftTypes[shiftText] || '#e9edf2';
         }
 
-        // 補齊最後一週的空白 (讓排版完整)
-        const totalCells = leadingBlanks + totalDays;
-        const remainder = totalCells % 7;
-        if (remainder !== 0) {
-            const blanksToAdd = 7 - remainder;
-            for (let i = 0; i < blanksToAdd; i++) {
+        // 取得班別文字顏色 (依背景亮度自動選黑或白)
+        function getTextColorForBg(hex) {
+            if (!hex || hex.length < 7) return '#0b1e33';
+            const r = parseInt(hex.slice(1, 3), 16);
+            const g = parseInt(hex.slice(3, 5), 16);
+            const b = parseInt(hex.slice(5, 7), 16);
+            const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            return luminance > 0.6 ? '#0b1e33' : '#ffffff';
+        }
+
+        // 儲存/載入
+        function loadFromStorage() {
+            try {
+                const storedShifts = localStorage.getItem('shiftScheduleData_v2');
+                const storedTypes = localStorage.getItem('shiftTypeColors_v2');
+                if (storedShifts) {
+                    const parsed = JSON.parse(storedShifts);
+                    if (parsed && typeof parsed === 'object') allShifts = parsed;
+                }
+                if (storedTypes) {
+                    const parsed = JSON.parse(storedTypes);
+                    if (parsed && typeof parsed === 'object') shiftTypes = parsed;
+                }
+            } catch (e) { /* ignore */ }
+
+            // 補齊預設
+            if (Object.keys(allShifts).length === 0) {
+                for (const k in defaultShifts) allShifts[k] = { ...defaultShifts[k] };
+            }
+            if (Object.keys(shiftTypes).length === 0) {
+                shiftTypes = { ...DEFAULT_TYPES };
+            }
+            // 確保預設班別都存在 (若使用者刪除可再補)
+            for (const k in DEFAULT_TYPES) {
+                if (!(k in shiftTypes)) shiftTypes[k] = DEFAULT_TYPES[k];
+            }
+        }
+        function saveToStorage() {
+            try {
+                localStorage.setItem('shiftScheduleData_v2', JSON.stringify(allShifts));
+                localStorage.setItem('shiftTypeColors_v2', JSON.stringify(shiftTypes));
+            } catch (e) { /* ignore */ }
+        }
+
+        // ----- 渲染月曆 -----
+        function renderCalendar(monthStr) {
+            if (!monthStr) return;
+            const [year, month] = monthStr.split('-').map(Number);
+            if (!year || !month) return;
+
+            monthLabel.textContent = `${year}年${month}月 · 班表`;
+            const monthData = allShifts[monthStr] || {};
+            const totalDays = getDaysInMonth(year, month);
+            const firstDay = getFirstDayOfMonth(year, month);
+
+            let leadingBlanks = (firstDay === 0) ? 6 : firstDay - 1;
+
+            calendarGrid.innerHTML = '';
+            for (let i = 0; i < leadingBlanks; i++) {
                 const emptyCell = document.createElement('div');
                 emptyCell.className = 'day-cell';
                 emptyCell.style.background = 'transparent';
                 emptyCell.style.boxShadow = 'none';
                 emptyCell.style.border = 'none';
                 emptyCell.style.minHeight = '50px';
-                grid.appendChild(emptyCell);
+                calendarGrid.appendChild(emptyCell);
+            }
+
+            for (let day = 1; day <= totalDays; day++) {
+                const cell = document.createElement('div');
+                cell.className = 'day-cell';
+
+                const numberDiv = document.createElement('div');
+                numberDiv.className = 'day-number';
+                numberDiv.textContent = day;
+                cell.appendChild(numberDiv);
+
+                const shiftText = monthData[day] || '';
+                const shiftDiv = document.createElement('div');
+                shiftDiv.className = 'day-shift';
+                const bg = getColorForShift(shiftText);
+                shiftDiv.style.background = bg;
+                shiftDiv.style.color = getTextColorForBg(bg);
+                shiftDiv.style.borderColor = 'rgba(0,0,0,0.08)';
+                shiftDiv.textContent = shiftText || '';
+                cell.appendChild(shiftDiv);
+
+                calendarGrid.appendChild(cell);
+            }
+
+            const totalCells = leadingBlanks + totalDays;
+            const remainder = totalCells % 7;
+            if (remainder !== 0) {
+                for (let i = 0; i < 7 - remainder; i++) {
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'day-cell';
+                    emptyCell.style.background = 'transparent';
+                    emptyCell.style.boxShadow = 'none';
+                    emptyCell.style.border = 'none';
+                    emptyCell.style.minHeight = '50px';
+                    calendarGrid.appendChild(emptyCell);
+                }
+            }
+
+            monthInput.value = monthStr;
+            renderLegend();
+        }
+
+        // ----- 渲染圖例 -----
+        function renderLegend() {
+            footerLegend.innerHTML = '';
+            const seen = new Set();
+            // 收集目前班表使用到的班別 + 所有已定義班別
+            const used = new Set();
+            for (const m in allShifts) {
+                const monthData = allShifts[m];
+                for (const d in monthData) {
+                    const s = monthData[d];
+                    if (s) used.add(s);
+                }
+            }
+            // 顯示所有已定義班別 (去重)
+            const names = Object.keys(shiftTypes);
+            names.forEach(name => {
+                if (seen.has(name)) return;
+                seen.add(name);
+                const color = shiftTypes[name] || '#e9edf2';
+                const item = document.createElement('span');
+                item.className = 'legend-item';
+                const colorSpan = document.createElement('span');
+                colorSpan.className = 'legend-color';
+                colorSpan.style.background = color;
+                item.appendChild(colorSpan);
+                const label = document.createElement('span');
+                label.textContent = name;
+                item.appendChild(label);
+                footerLegend.appendChild(item);
+            });
+        }
+
+        // ----- 渲染班表記錄清單 -----
+        function renderShiftList() {
+            const monthStr = monthInput.value;
+            if (!monthStr) {
+                shiftList.innerHTML = '<div class="no-records">請先選擇月份</div>';
+                return;
+            }
+            const monthData = allShifts[monthStr] || {};
+            const entries = Object.entries(monthData).sort((a, b) => Number(a[0]) - Number(b[0]));
+            if (entries.length === 0) {
+                shiftList.innerHTML = '<div class="no-records">此月份尚無班表記錄</div>';
+                return;
+            }
+            shiftList.innerHTML = '';
+            entries.forEach(([day, shift]) => {
+                const item = document.createElement('div');
+                item.className = 'shift-list-item';
+                const info = document.createElement('div');
+                info.className = 'info';
+                const dot = document.createElement('span');
+                dot.className = 'color-dot';
+                dot.style.background = getColorForShift(shift);
+                info.appendChild(dot);
+                const text = document.createElement('span');
+                text.textContent = `${day}日：${shift}`;
+                info.appendChild(text);
+                item.appendChild(info);
+                const delBtn = document.createElement('button');
+                delBtn.className = 'delete-btn';
+                delBtn.textContent = '✕';
+                delBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    delete allShifts[monthStr][day];
+                    saveToStorage();
+                    renderCalendar(monthStr);
+                    renderShiftList();
+                });
+                item.appendChild(delBtn);
+                shiftList.appendChild(item);
+            });
+        }
+
+        // ----- 渲染班別代號管理清單 -----
+        function renderTypeList() {
+            typeList.innerHTML = '';
+            const names = Object.keys(shiftTypes);
+            if (names.length === 0) {
+                typeList.innerHTML = '<div class="no-records">尚無班別代號</div>';
+                return;
+            }
+            names.forEach(name => {
+                const item = document.createElement('div');
+                item.className = 'type-item';
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'type-name';
+                nameSpan.textContent = name;
+                item.appendChild(nameSpan);
+
+                const colorInput = document.createElement('input');
+                colorInput.type = 'color';
+                colorInput.className = 'type-color-input';
+                colorInput.value = shiftTypes[name] || '#e9edf2';
+                colorInput.addEventListener('input', function() {
+                    shiftTypes[name] = colorInput.value;
+                    saveToStorage();
+                    renderCalendar(currentMonth);
+                    renderLegend();
+                    renderShiftList();
+                });
+                item.appendChild(colorInput);
+
+                const delBtn = document.createElement('button');
+                delBtn.className = 'type-delete';
+                delBtn.textContent = '✕';
+                delBtn.title = '刪除班別代號';
+                delBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (confirm(`確定要刪除班別代號「${name}」嗎？\n使用此代號的班表將變成空白。`)) {
+                        delete shiftTypes[name];
+                        // 將所有使用此代號的班表清空
+                        for (const m in allShifts) {
+                            for (const d in allShifts[m]) {
+                                if (allShifts[m][d] === name) {
+                                    delete allShifts[m][d];
+                                }
+                            }
+                        }
+                        saveToStorage();
+                        renderCalendar(currentMonth);
+                        renderTypeList();
+                        renderLegend();
+                        renderShiftList();
+                    }
+                });
+                item.appendChild(delBtn);
+
+                typeList.appendChild(item);
+            });
+        }
+
+        // ----- 更新 datalist -----
+        function updateDatalist() {
+            shiftOptions.innerHTML = '';
+            Object.keys(shiftTypes).forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                shiftOptions.appendChild(opt);
+            });
+        }
+
+        // ----- 切換編輯面板 -----
+        function toggleEditPanel() {
+            editPanel.classList.toggle('visible');
+            if (editPanel.classList.contains('visible')) {
+                monthInput.value = currentMonth;
+                renderShiftList();
+                renderTypeList();
+                updateDatalist();
+                dayInput.value = 1;
+                shiftInput.value = '';
+                // 自動設定星期
+                updateWeekdayFromDate();
             }
         }
+
+        // 依日期自動更新星期
+        function updateWeekdayFromDate() {
+            const monthStr = monthInput.value;
+            if (!monthStr) return;
+            const [year, month] = monthStr.split('-').map(Number);
+            const day = parseInt(dayInput.value, 10);
+            if (day >= 1 && day <= 31) {
+                const date = new Date(year, month - 1, day);
+                if (date.getMonth() === month - 1) {
+                    const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+                    weekdayInput.value = weekdays[date.getDay()];
+                }
+            }
+        }
+
+        // ----- 新增/更新班別 -----
+        function addOrUpdateShift() {
+            const monthStr = monthInput.value;
+            if (!monthStr) { alert('請選擇月份'); return; }
+            const day = parseInt(dayInput.value, 10);
+            if (!day || day < 1 || day > 31) { alert('請輸入有效的日期 (1~31)'); return; }
+            const shift = shiftInput.value.trim();
+            if (!shift) { alert('請輸入班別代號'); return; }
+
+            const [year, month] = monthStr.split('-').map(Number);
+            const maxDays = getDaysInMonth(year, month);
+            if (day > maxDays) { alert(`此月份只有 ${maxDays} 天，請重新輸入日期`); return; }
+
+            if (!allShifts[monthStr]) allShifts[monthStr] = {};
+            allShifts[monthStr][day] = shift;
+
+            // 若班別代號尚未定義顏色，自動加入預設色
+            if (!(shift in shiftTypes)) {
+                shiftTypes[shift] = '#e9edf2';
+                updateDatalist();
+                renderTypeList();
+            }
+
+            saveToStorage();
+
+            if (monthStr === currentMonth) {
+                renderCalendar(currentMonth);
+            } else {
+                currentMonth = monthStr;
+                renderCalendar(currentMonth);
+            }
+            renderShiftList();
+            renderLegend();
+            renderTypeList();
+
+            // ★ 自動跳到下一個日期
+            const nextDay = day + 1;
+            if (nextDay <= maxDays) {
+                dayInput.value = nextDay;
+                updateWeekdayFromDate();
+            } else {
+                dayInput.value = 1;
+                updateWeekdayFromDate();
+            }
+            shiftInput.value = '';
+            shiftInput.focus();
+        }
+
+        // ----- 新增班別代號 -----
+        function addNewType() {
+            const name = newTypeName.value.trim();
+            const color = newTypeColor.value;
+            if (!name) { alert('請輸入班別代號'); return; }
+            if (name in shiftTypes) {
+                if (!confirm(`班別代號「${name}」已存在，是否要覆蓋顏色？`)) return;
+            }
+            shiftTypes[name] = color;
+            saveToStorage();
+            newTypeName.value = '';
+            updateDatalist();
+            renderTypeList();
+            renderCalendar(currentMonth);
+            renderLegend();
+        }
+
+        // ----- 初始化 -----
+        function init() {
+            loadFromStorage();
+            currentMonth = '2026-09';
+            renderCalendar(currentMonth);
+            monthInput.value = currentMonth;
+            updateDatalist();
+            renderLegend();
+            renderTypeList();
+            renderShiftList();
+
+            toggleEditBtn.addEventListener('click', toggleEditPanel);
+            closeEditBtn.addEventListener('click', function() {
+                editPanel.classList.remove('visible');
+            });
+            addShiftBtn.addEventListener('click', addOrUpdateShift);
+            addTypeBtn.addEventListener('click', addNewType);
+
+            monthInput.addEventListener('change', function() {
+                renderShiftList();
+                updateWeekdayFromDate();
+            });
+            dayInput.addEventListener('change', updateWeekdayFromDate);
+            dayInput.addEventListener('input', updateWeekdayFromDate);
+
+            // 初始星期
+            updateWeekdayFromDate();
+        }
+
+        init();
     })();
 </script>
 </body>
